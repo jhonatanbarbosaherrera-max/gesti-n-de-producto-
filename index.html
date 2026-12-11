@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gestión de productos</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+<nav>
+  <details><summary>Archivo</summary>
+    <button data-accion="nuevo">Nuevo</button>
+    <button data-accion="guardar">Guardar</button>
+    <button data-accion="limpiar">Limpiar</button>
+  </details>
+  <details><summary>Edición</summary>
+    <button data-accion="editar">Editar</button>
+    <button data-accion="eliminar">Eliminar</button>
+  </details>
+  <details><summary>Ayuda</summary>
+    <button data-accion="ayuda">Acerca de</button>
+  </details>
+</nav>
+
+<div class="herramientas">
+  <button data-accion="nuevo">+ Nuevo</button>
+  <button data-accion="guardar">Guardar</button>
+  <button data-accion="editar">Editar</button>
+  <button data-accion="eliminar">Eliminar</button>
+  <button data-accion="limpiar">Limpiar</button>
+  <button data-accion="ayuda">Ayuda</button>
+</div>
+
+<main>
+  <section class="contenedor">
+    <h1>Registro de producto</h1>
+
+    <form id="producto">
+      <label>Código</label>
+      <input name="codigo" required>
+
+      <label>Nombre del producto</label>
+      <input name="nombre" required>
+
+      <label>Precio</label>
+      <input name="precio" type="number" min="0.01" step="0.01" required>
+
+      <label>Cantidad</label>
+      <input name="cantidad" type="number" min="0" step="1" required>
+
+      <label>Categoría</label>
+      <select name="categoria" required>
+        <option value="">Seleccione...</option>
+        <option>Accesorios</option>
+        <option>Periféricos</option>
+        <option>Computadores</option>
+        <option>Otros</option>
+      </select>
+
+      <fieldset>
+        <legend>Tipo</legend>
+        <label><input type="radio" name="tipo" value="Físico" required> Físico</label>
+        <label><input type="radio" name="tipo" value="Digital"> Digital</label>
+      </fieldset>
+
+      <label><input type="checkbox" name="activo" checked> Activo</label>
+
+      <label>Descripción</label>
+      <textarea name="descripcion"></textarea>
+
+      <button type="submit">Guardar</button>
+    </form>
+    <p id="estado" role="status"></p>
+  </section>
+
+  <section class="contenedor">
+    <h2>Productos registrados</h2>
+    <div class="tabla">
+      <table>
+        <thead>
+          <tr>
+            <th>Código</th><th>Nombre</th><th>Precio</th>
+            <th>Cantidad</th><th>Categoría</th><th>Tipo</th><th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<dialog id="confirmacion">
+  <p id="mensaje"></p>
+  <button id="cancelar">Cancelar</button>
+  <button id="confirmar">Confirmar</button>
+</dialog>
+
+</body>
+</html>

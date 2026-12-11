@@ -1,0 +1,105 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #edf2f7;
+  color: #24354a;
+  font-size: 18px;
+}
+
+nav, .herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 18px;
+  background: #e2e8f0;
+}
+
+nav details { position: relative; }
+summary, button { cursor: pointer; }
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #24598a;
+  color: white;
+  font-size: 17px;
+}
+
+button:hover { background: #173d60; }
+
+main {
+  width: 95%;
+  max-width: 1200px;
+  margin: 28px auto;
+}
+
+.contenedor {
+  padding: 28px;
+  margin-bottom: 25px;
+  background: white;
+  border-radius: 9px;
+}
+
+h1 { font-size: 36px; }
+
+form {
+  display: grid;
+  gap: 12px;
+}
+
+input:not([type="radio"]):not([type="checkbox"]),
+select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #718096;
+  border-radius: 7px;
+  font-size: 18px;
+}
+
+input[type="radio"], input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+}
+
+fieldset { padding: 12px; }
+
+input:focus-visible, select:focus-visible,
+textarea:focus-visible, button:focus-visible {
+  outline: 3px solid #b45309;
+}
+
+.tabla { overflow-x: auto; }
+
+table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+  background: white;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+th { background: #e2e8f0; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, .seleccionado { background: #dbeafe; }
+
+dialog {
+  max-width: 400px;
+  border: 0;
+  border-radius: 10px;
+  padding: 25px;
+}
+
+dialog::backdrop { background: #0007; }
+
+@media (max-width: 600px) {
+  .contenedor { padding: 18px; }
+  h1 { font-size: 28px; }
+}
